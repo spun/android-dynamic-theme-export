@@ -1,5 +1,5 @@
 [versions]
-agp = "9.5.2"
+agp = "9.5.3"
 androidxActivity = "1.13.0"
 androidxComposeBom = "2026.11.01"
 androidxEspresso = "3.7.0"
