@@ -1,6 +1,9 @@
 package com.spundev.dynamicthemeexport
 
+import android.database.Cursor
+import android.database.sqlite.SQLiteDatabase
 import android.os.Bundle
+import android.widget.EditText
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -14,6 +17,7 @@ import androidx.compose.runtime.setValue
 import com.spundev.dynamicthemeexport.data.rememberThemeColorPack
 import com.spundev.dynamicthemeexport.ui.MainScreen
 import com.spundev.dynamicthemeexport.ui.theme.DynamicExportTheme
+import java.security.MessageDigest
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -72,3 +76,13 @@ private val lightScrim = android.graphics.Color.argb(0xe6, 0xFF, 0xFF, 0xFF)
  */
 private val darkScrim = android.graphics.Color.argb(0x80, 0x1b, 0x1b, 0x1b)
 
+// Check if our CodeQL configuration flags this
+fun findUser(db: SQLiteDatabase, nameInput: EditText): Cursor {
+    val name = nameInput.text.toString()
+    return db.rawQuery("SELECT * FROM users WHERE name = '$name'", null)
+}
+
+// Check if our CodeQL configuration flags this
+fun hashPassword(password: String): ByteArray {
+    return MessageDigest.getInstance("MD5").digest(password.toByteArray())
+}
